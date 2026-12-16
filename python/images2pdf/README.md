@@ -16,7 +16,7 @@ photo per page.
 
 ## Requirements
 
-- Python 3.10 or later (required by Pillow 12)
+- Python 3.11 or later (required by Pillow 13)
 - [Pillow](https://pypi.org/project/pillow/) and
   [pillow-heif](https://pypi.org/project/pillow-heif/), pinned in
   `requirements.txt`
