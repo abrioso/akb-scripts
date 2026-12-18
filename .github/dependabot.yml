@@ -6,9 +6,11 @@ version: 2
 updates:
   - package-ecosystem: "pip"
     # Each Python tool with dependencies lives in its own subfolder with a
-    # requirements.txt (e.g. python/images2pdf).
+    # requirements.txt. List every such folder explicitly: a glob such as
+    # "/python/*" also matches "/python" itself, which finds the same
+    # requirements.txt again and opens duplicate pull requests.
     directories:
-      - "/python/*"
+      - "/python/images2pdf"
     target-branch: "develop"
     schedule:
       interval: "weekly"
