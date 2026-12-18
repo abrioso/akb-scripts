@@ -7,6 +7,17 @@ and releases use [Calendar Versioning](https://calver.org/) with the scheme
 `vYYYY.MM.MICRO`: the year and month of the release, plus a counter that starts
 at `0` and increases for each further release in the same month.
 
+## [v2026.12.1] - 2026-12-18
+
+### Changed
+
+- images2pdf: pillow-heif upgraded from 1.5.0 to 1.9.0 (#9).
+
+### Fixed
+
+- Dependabot: pip directories are listed explicitly, so each update is opened
+  as a single pull request instead of two duplicates (#10).
+
 ## [v2026.12.0] - 2026-12-18
 
 First tagged release. It covers the scripts already on `main` and the
@@ -38,4 +49,5 @@ following changes.
 - Dependabot version updates for the pip requirements under `python/`,
   targeting `develop` (#4).
 
+[v2026.12.1]: https://github.com/abrioso/akb-scripts/compare/v2026.12.0...v2026.12.1
 [v2026.12.0]: https://github.com/abrioso/akb-scripts/releases/tag/v2026.12.0
