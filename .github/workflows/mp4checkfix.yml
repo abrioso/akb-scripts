@@ -1,0 +1,27 @@
+name: MP4 check and remux
+
+on:
+  pull_request:
+    branches: [develop, main]
+    paths: ['python/mp4checkfix/**', '.github/workflows/mp4checkfix.yml']
+  push:
+    branches: [develop, main]
+    paths: ['python/mp4checkfix/**', '.github/workflows/mp4checkfix.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: |
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
+          ffmpeg -version
+          ffprobe -version
+          python3 -m unittest discover -s python/mp4checkfix -v
